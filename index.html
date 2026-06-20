@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Father's Day, Dad! 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .slides-container {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            padding: 60px 40px;
+            text-align: center;
+            animation: slideIn 0.6s ease-in-out;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.6s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide1 {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+        }
+
+        .slide2 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #333;
+        }
+
+        .slide3 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: white;
+        }
+
+        .slide4 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .slide5 {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);
+            color: white;
+        }
+
+        .slide-content {
+            max-width: 800px;
+        }
+
+        .slide-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .slide p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .slide img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 30px;
+            background: white;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .slide-counter {
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .dots {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .dot.active {
+            background: #667eea;
+            transform: scale(1.3);
+        }
+
+        .dot:hover {
+            background: #999;
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fun-fact {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.95em;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .slide {
+                padding: 40px 20px;
+                min-height: 500px;
+            }
+
+            .slide h2 {
+                font-size: 1.8em;
+            }
+
+            .slide p {
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Happy Father's Day, Dad! 💝</h1>
+            <p>A Celebration of Everything You Are</p>
+        </div>
+
+        <div class="slides-container">
+            <!-- Slide 1: Simple & Sweet -->
+            <div class="slide slide1 active">
+                <div class="slide-content">
+                    <div class="slide-icon">☀️</div>
+                    <h2>Simple & Sweet</h2>
+                    <div class="message-box">
+                        <p>Happy Father's Day, Dad! I am so incredibly proud to be your daughter. Thank you for filling my childhood with beautiful memories and endless love. You always show up when it matters most, and your support means everything to me.</p>
+                        <p>You are the kindest, wisest person I know, and I try to follow your example every day. I love you more than words can say, and I hope you feel extra special today!</p>
+                    </div>
+                    <div class="fun-fact">💭 "Dad, you're basically a superhero without the cape... though you'd probably look great in one!"</div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Warm & Appreciative -->
+            <div class="slide slide2">
+                <div class="slide-content">
+                    <div class="slide-icon">😊</div>
+                    <h2>Warm & Appreciative</h2>
+                    <div class="message-box">
+                        <p>To my amazing dad, Happy Father's Day! Thank you for setting such a high standard for how a person should treat others. Your hard work, bright smile, and warm heart make our home the safest place on earth.</p>
+                        <p>I am so grateful for all the life lessons you have taught me. Thank you for listening to my problems, celebrating my wins, and always believing in me. You are truly the best dad in the world.</p>
+                    </div>
+                    <div class="fun-fact">😄 "Dad's wisdom: 'A day without laughter is a day wasted' — and you've given us plenty to laugh about!"</div>
+                </div>
+            </div>
+
+            <!-- Slide 3: The Funny Ones -->
+            <div class="slide slide3">
+                <div class="slide-content">
+                    <div class="slide-icon">😂</div>
+                    <h2>Dad Jokes & Reality</h2>
+                    <div class="message-box">
+                        <p><strong>Remember when:</strong> You tried to teach us how to fix things and ended up being our personal IT support, life coach, AND snack provider all rolled into one?</p>
+                        <p>You may not realize it, but you're basically the CEO of our family. You handle everything with grace, patience, and that signature dad humor that makes us all groan and smile at the same time.</p>
+                        <p><strong>Fun fact:</strong> You've perfected the art of the "dad joke" — and yes, we secretly love them even when we pretend not to! 😄</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: The Memories -->
+            <div class="slide slide4">
+                <div class="slide-content">
+                    <div class="slide-icon">📸</div>
+                    <h2>Our Beautiful Moments</h2>
+                    <p>From silly selfies to heartfelt family days, every moment with you is precious. Whether we're posing in front of beautiful art, making memories at home, or just being together — these are the moments that define us.</p>
+                    <div class="message-box">
+                        <p><strong>Your superpower:</strong> Making ordinary days feel extraordinary just by being there. You've taught us that the best things in life aren't things — they're the people we share them with.</p>
+                    </div>
+                    <div class="fun-fact">💕 "Dad, you're not just a father; you're our hero, our guide, and our biggest cheerleader!"</div>
+                </div>
+            </div>
+
+            <!-- Slide 5: The Grand Finale -->
+            <div class="slide slide5">
+                <div class="slide-content">
+                    <div class="slide-icon">🌟</div>
+                    <h2>To the World's Greatest Dad</h2>
+                    <div class="message-box">
+                        <p>Dad, thank you for:</p>
+                        <p>✨ Every sacrifice you've made<br>✨ Every piece of advice (even the unsolicited ones!)<br>✨ Every hug when we needed it most<br>✨ Being our rock, our inspiration, and our safety net</p>
+                        <p><strong>Today we celebrate YOU</strong> — not just on Father's Day, but every single day.</p>
+                        <p style="font-size: 1.3em; margin-top: 20px;"><strong>Happy Father's Day! We love you more than pizza... and you know that's saying something! 🍕❤️</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span>
+        </div>
+
+        <div class="controls">
+            <button onclick="changeSlide(-1)">← Previous</button>
+            <span class="slide-counter"><span id="current">1</span> / 5</span>
+            <button onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+
+        function changeSlide(n) {
+            showSlide(currentSlideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlide(currentSlideIndex = n);
+        }
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+
+            if (n >= slides.length) {
+                currentSlideIndex = 0;
+            }
+            if (n < 0) {
+                currentSlideIndex = slides.length - 1;
+            }
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slides[currentSlideIndex].classList.add('active');
+            dots[currentSlideIndex].classList.add('active');
+            document.getElementById('current').textContent = currentSlideIndex + 1;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+    </script>
+</body>
+</html>
